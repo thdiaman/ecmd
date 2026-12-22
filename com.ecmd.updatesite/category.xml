@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="com.ecmd.feature" version="0.0.0">
+      <category name="markdown"/>
+   </feature>
+   <category-def name="markdown" label="EcMD - Markdown Editor and Preview">
+      <description>
+         Markdown editor with Markdown Source and Preview tabs, GitHub-style rendering of CommonMark and GFM tables, and relative image and link support.
+      </description>
+   </category-def>
+</site>

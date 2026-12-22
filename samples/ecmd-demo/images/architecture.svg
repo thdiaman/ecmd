@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="Architecture sketch">
+  <rect width="560" height="120" rx="10" fill="#eef3fb" stroke="#9fb4d6"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2d4a" text-anchor="middle">
+    <rect x="24" y="34" width="120" height="52" rx="6" fill="#ffffff" stroke="#6d8cc4"/><text x="84" y="65">Edge</text>
+    <rect x="220" y="34" width="120" height="52" rx="6" fill="#ffffff" stroke="#6d8cc4"/><text x="280" y="65">Logic</text>
+    <rect x="416" y="34" width="120" height="52" rx="6" fill="#ffffff" stroke="#6d8cc4"/><text x="476" y="65">View</text>
+    <path d="M146 60h72M342 60h72" stroke="#6d8cc4" stroke-width="2" fill="none"/>
+    <path d="M210 54l8 6-8 6M406 54l8 6-8 6" stroke="#6d8cc4" stroke-width="2" fill="none"/>
+  </g>
+</svg>

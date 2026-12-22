@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.ecmd.feature"
+      label="EcMD - Markdown Editor and Preview"
+      version="1.0.0.qualifier"
+      provider-name="EcMD">
+
+   <description>
+      Markdown editor with two tabs along the bottom edge: Markdown Source (syntax colouring, folding, spell checking, undo/redo, Save and Save As) and Preview (a clean, GitHub-style rendering of CommonMark and GFM tables, task lists, strikethrough and autolinks, including unsaved changes). Relative images and links resolve next to the file, web links open in the system browser, and the preview follows the light or dark Eclipse theme.
+   </description>
+
+   <copyright>
+      Copyright (c) EcMD. All rights reserved.
+   </copyright>
+
+   <license url="https://www.apache.org/licenses/LICENSE-2.0">
+      EcMD is licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+      EcMD bundles the following third-party libraries:
+
+      - commonmark-java 0.30.0, with its GFM tables, strikethrough, task list items and autolink extensions (BSD 2-Clause License, https://github.com/commonmark/commonmark-java)
+      - autolink-java 0.12.0 (MIT License, https://github.com/robinst/autolink-java)
+
+      The licence texts are included in the plug-in (lib/COMMONMARK-LICENSE.txt and lib/AUTOLINK-LICENSE.txt).
+
+      The Preview tab uses the SWT Browser: on Windows the Microsoft Edge WebView2 runtime, on Linux WebKitGTK, on macOS WebKit. They are not part of this feature.
+   </license>
+
+   <plugin
+         id="com.ecmd.plugin"
+         download-size="0"
+         install-size="0"
+         version="1.0.0.qualifier"
+         unpack="false"/>
+
+</feature>

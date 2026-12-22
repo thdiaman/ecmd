@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcMD – Markdown editor for Eclipse</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code: #f3f4f6; --link: #0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --code: #1a1f27; --link: #58a6ff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { border-bottom: 1px solid var(--line); padding-bottom: .3em; }
+  h2 { margin-top: 1.8em; }
+  a { color: var(--link); }
+  code, pre { background: var(--code); border-radius: 6px; font-family: ui-monospace, Consolas, monospace; }
+  code { padding: .15em .4em; font-size: 90%; }
+  pre { padding: 12px 16px; overflow: auto; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>EcMD</h1>
+  <p>A Markdown editor and viewer for the Eclipse IDE. Open <code>*.md</code> files with two tabs along the bottom of the
+  editor: <strong>Markdown Source</strong> (a normal text editor with Markdown colouring and folding) and
+  <strong>Preview</strong> (a clean, GitHub-style rendering of CommonMark and GFM tables, including unsaved changes).</p>
+
+  <h2>Install</h2>
+  <p>In Eclipse: <strong>Help &gt; Install New Software… &gt; Add…</strong> and enter this address:</p>
+  <pre id="url"></pre>
+  <p class="muted">The content is not signed, so Eclipse shows an "unsigned content" warning. An offline copy of this site
+  (<code>ecmd-updatesite-&lt;version&gt;.zip</code>) is attached to each GitHub release: <strong>Add… &gt; Archive…</strong>.</p>
+  <p>Requirements: Eclipse on Java 17 or newer. The Preview uses the SWT Browser: Microsoft Edge WebView2 on Windows,
+  WebKitGTK on Linux, WebKit on macOS.</p>
+
+  <h2>Use</h2>
+  <ul>
+    <li>Switch tabs with the mouse or <code>Ctrl+Shift+V</code>.</li>
+    <li><code>Ctrl+B</code> bold, <code>Ctrl+I</code> italic, <code>Ctrl+Shift+C</code> inline code. Keys can be changed under Preferences &gt; General &gt; Keys (filter "EcMD").</li>
+    <li>Relative images and links resolve next to the file; web links open in your system browser.</li>
+    <li>Preferences &gt; EcMD: preview colours (follow the editor, light, dark), font size, folding, wrapping.</li>
+  </ul>
+  <p class="muted">If another Markdown editor is installed, choose EcMD under Preferences &gt; General &gt; Editors &gt; File Associations.</p>
+
+  <p class="muted">Source and issues: <a href="https://github.com/thdiaman/ecmd">github.com/thdiaman/ecmd</a>. Apache License 2.0.</p>
+</main>
+<script>document.getElementById("url").textContent = location.href.replace(/index\.html$/, "").split("#")[0];</script>
+</body>
+</html>

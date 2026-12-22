@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!-- Markdown editor with the two tabs "Markdown Source" and "Preview" along its bottom edge -->
+   <extension point="org.eclipse.ui.editors">
+      <editor
+            id="com.ecmd.plugin.editors.MarkdownEditor"
+            name="EcMD Markdown Editor"
+            extensions="md,markdown"
+            icon="icons/markdown.png"
+            class="com.ecmd.plugin.editors.MarkdownEditor"
+            contributorClass="com.ecmd.plugin.editors.MarkdownEditorContributor"
+            default="true">
+      </editor>
+   </extension>
+
+   <!-- fenced code blocks need their own partitioning on the document -->
+   <extension point="org.eclipse.core.filebuffers.documentSetup">
+      <participant
+            extensions="md,markdown"
+            class="com.ecmd.plugin.editors.MarkdownDocumentSetup">
+      </participant>
+   </extension>
+
+   <extension point="org.eclipse.ui.preferencePages">
+      <page
+            id="com.ecmd.plugin.preferences.EcMDPreferencePage"
+            name="EcMD"
+            class="com.ecmd.plugin.preferences.EcMDPreferencePage">
+      </page>
+   </extension>
+
+   <extension point="org.eclipse.core.runtime.preferences">
+      <initializer class="com.ecmd.plugin.preferences.PreferenceInitializer"/>
+   </extension>
+
+   <!-- Key binding context: child of the text editor scope, active in the Markdown Source tab -->
+   <extension point="org.eclipse.ui.contexts">
+      <context
+            id="com.ecmd.plugin.contexts.editor"
+            name="EcMD Markdown Source"
+            description="Active while the Markdown Source tab of an EcMD editor is in use"
+            parentId="org.eclipse.ui.textEditorScope">
+      </context>
+      <!-- Active while an EcMD editor is the active part, on either tab. More specific than the window
+           context, so its bindings win in the editor without conflicting with bindings elsewhere. -->
+      <context
+            id="com.ecmd.plugin.contexts.markdown"
+            name="EcMD Markdown Editor"
+            description="Active while an EcMD Markdown editor (Markdown Source or Preview tab) is the active part"
+            parentId="org.eclipse.ui.contexts.window">
+      </context>
+   </extension>
+
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="com.ecmd.plugin.category"
+            name="EcMD">
+      </category>
+      <command
+            id="com.ecmd.plugin.commands.togglePreview"
+            name="Toggle Markdown Source / Preview"
+            description="Switch between the Markdown Source and the Preview tab of the Markdown editor"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+      <command
+            id="com.ecmd.plugin.commands.bold"
+            name="Bold **text**"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+      <command
+            id="com.ecmd.plugin.commands.italic"
+            name="Italic *text*"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+      <command
+            id="com.ecmd.plugin.commands.code"
+            name="Inline Code `text`"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+      <command
+            id="com.ecmd.plugin.commands.strikethrough"
+            name="Strikethrough ~~text~~"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+      <command
+            id="com.ecmd.plugin.commands.link"
+            name="Link [text](url)"
+            categoryId="com.ecmd.plugin.category">
+      </command>
+   </extension>
+
+   <!-- Handlers are only active while an EcMD editor is the active editor -->
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="com.ecmd.plugin.commands.togglePreview"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+      <handler
+            commandId="com.ecmd.plugin.commands.bold"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+      <handler
+            commandId="com.ecmd.plugin.commands.italic"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+      <handler
+            commandId="com.ecmd.plugin.commands.code"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+      <handler
+            commandId="com.ecmd.plugin.commands.strikethrough"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+      <handler
+            commandId="com.ecmd.plugin.commands.link"
+            class="com.ecmd.plugin.handlers.MarkdownHandler">
+         <activeWhen>
+            <with variable="activeEditorId">
+               <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+            </with>
+         </activeWhen>
+      </handler>
+   </extension>
+
+   <!-- Default keys (Preferences > General > Keys, filter "EcMD", to change them) -->
+   <extension point="org.eclipse.ui.bindings">
+      <!-- works from both tabs, so the Preview can be left with the keyboard -->
+      <key
+            commandId="com.ecmd.plugin.commands.togglePreview"
+            contextId="com.ecmd.plugin.contexts.markdown"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+V">
+      </key>
+      <key
+            commandId="com.ecmd.plugin.commands.bold"
+            contextId="com.ecmd.plugin.contexts.editor"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+B">
+      </key>
+      <key
+            commandId="com.ecmd.plugin.commands.italic"
+            contextId="com.ecmd.plugin.contexts.editor"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+I">
+      </key>
+      <key
+            commandId="com.ecmd.plugin.commands.code"
+            contextId="com.ecmd.plugin.contexts.editor"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+C">
+      </key>
+   </extension>
+
+   <!-- Right-click menu of the source -->
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution
+            allPopups="false"
+            locationURI="popup:#TextEditorContext?after=additions">
+         <menu
+               id="com.ecmd.plugin.menu"
+               label="EcMD">
+            <visibleWhen checkEnabled="false">
+               <with variable="activeEditorId">
+                  <equals value="com.ecmd.plugin.editors.MarkdownEditor"/>
+               </with>
+            </visibleWhen>
+            <command commandId="com.ecmd.plugin.commands.togglePreview" style="push"/>
+            <separator name="format" visible="true"/>
+            <command commandId="com.ecmd.plugin.commands.bold" style="push"/>
+            <command commandId="com.ecmd.plugin.commands.italic" style="push"/>
+            <command commandId="com.ecmd.plugin.commands.code" style="push"/>
+            <command commandId="com.ecmd.plugin.commands.strikethrough" style="push"/>
+            <command commandId="com.ecmd.plugin.commands.link" style="push"/>
+         </menu>
+      </menuContribution>
+   </extension>
+
+</plugin>

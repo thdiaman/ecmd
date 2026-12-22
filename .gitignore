@@ -1,0 +1,14 @@
+# Compiled output (Eclipse / javac)
+bin/
+*.class
+
+# Offline copy of the update site: attach it to a GitHub release instead of committing it
+com.ecmd.updatesite/dist/
+
+# Eclipse workspace metadata and OS files
+.metadata/
+.DS_Store
+Thumbs.db
+
+# Output of the renderer test
+tests/out/
