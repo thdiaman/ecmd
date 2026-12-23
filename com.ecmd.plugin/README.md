@@ -10,7 +10,7 @@ install and release, and [TESTING.md](../TESTING.md) for build commands and the 
 |---|---|
 | `editors.MarkdownEditor` | `MultiPageEditorPart`. Page 0 = source editor, page 1 = preview. Forces `SWT.BOTTOM` tabs (the stock class takes the position from a workbench preference). Save and Save As go to the source page, the tab title follows the input |
 | `editors.MarkdownSourceEditor` | `TextEditor` with a `ProjectionViewer` (folding), soft wrap, Markdown colouring, and the formatting helpers |
-| `editors.MarkdownScanner`, `MarkdownPartitionScanner`, `MarkdownDocumentSetup` | Line-based Markdown colouring; fenced code blocks are their own document partition (set up by the `documentSetup` extension) |
+| `editors.MarkdownScanner`, `MarkdownPartitionScanner`, `MarkdownDocumentSetup` | Line-based Markdown colouring (preference *minimal*, the default: plain text, bold headings; or *colorful*); fenced code blocks are their own document partition (set up by the `documentSetup` extension) |
 | `editors.MarkdownFolding` | Heading and fenced-code folds, refreshed 300 ms after edits |
 | `editors.MarkdownEditorContributor` | Routes Edit menu, status line and toolbar items to the source page |
 | `preview.PreviewPage` | SWT `Browser`; renders from the editor's `IDocument` (unsaved text included) whenever it is shown and 350 ms after edits while visible; intercepts every navigation |

@@ -49,8 +49,10 @@ Use `samples/ecmd-demo` unless stated otherwise. Tick each box in a real workben
 
 ### Markdown Source
 - [ ] Line numbers, monospace font, current-line highlight, soft wrapping (toggle with Alt+Shift+Y).
-- [ ] Colouring: `#` headings bold and coloured, `**bold**`, `*italic*`, `` `code` ``, links, `>` quotes, list markers,
-      table pipes and the `|---|---|` row, fenced code blocks (one colour for the whole block).
+- [ ] Default colouring is minimal: all text in the normal editor colour, only `#` heading lines bold.
+- [ ] Preferences > EcMD > Markdown source colouring > Colourful: at once headings, `**bold**`, `*italic*`, `` `code` ``,
+      links, `>` quotes, list markers, table pipes and the `|---|---|` row and fenced code blocks get colours; back to
+      Minimal removes them. Check both in the light and the dark theme.
 - [ ] Folding markers appear next to headings and fenced blocks; collapsing keeps the heading line visible.
 - [ ] Type, undo (Ctrl+Z), redo (Ctrl+Y): they work; the editor tab shows `*` / the dirty dot after typing.
 - [ ] Edit > Undo/Redo/Cut/Copy/Paste/Find-Replace are enabled in the Source tab and disabled-or-harmless in Preview.
@@ -101,9 +103,9 @@ Use `samples/ecmd-demo` unless stated otherwise. Tick each box in a real workben
 ## 5. What has and has not been verified
 
 Verified by running the packaged plug-in in a scratch copy of Eclipse SDK 4.39 (Windows 10, WebView2 159) with a test bundle
-that drives the workbench (32 checks, `failures=0`, no errors or key-binding conflicts in the workspace log):
-default editor for `*.md`; bottom tabs and their titles; source colouring, bold headings, fenced-code partition, folding
-annotations, word wrap; dirty state; Preview shows unsaved text; HTML table, relative image loaded (naturalWidth 560) under the
+that drives the workbench (34 checks, `failures=0`, no errors or key-binding conflicts in the workspace log):
+default editor for `*.md`; bottom tabs and their titles; minimal source colouring by default (bold headings only), live
+switching to and from the colour scheme, fenced-code partition, folding annotations, word wrap; dirty state; Preview shows unsaved text; HTML table, relative image loaded (naturalWidth 560) under the
 content security policy; clicking a relative `.md` link opens it in Eclipse; light, dark and auto-follow-editor themes; Bold
 command through the command service; `Ctrl+Shift+V` binding resolves; Save clears the dirty state and writes the file;
 the title and Preview follow a changed input (the mechanism behind Save As); no temp files after closing; reopening works.

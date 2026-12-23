@@ -4,8 +4,9 @@ Markdown editor and viewer plugin for the Eclipse IDE.
 
 - Opens `*.md` and `*.markdown` in an editor with two tabs along its bottom edge: **Markdown Source** and **Preview**
 - **Markdown Source** is a normal Eclipse text editor: line numbers, undo/redo, dirty marker, Save and Save As, Find,
-  spell checking (if enabled in Eclipse), soft wrapping, and Markdown colouring (headings, bold, italic, code,
-  links, quotes, lists, tables, fenced code), in a light or dark palette matching the editor background
+  spell checking (if enabled in Eclipse) and soft wrapping. By default the text is plain with bold headings, like a normal
+  Eclipse text editor; Preferences > EcMD > "Markdown source colouring" can switch on a colour scheme (headings, code,
+  links, quotes, list markers, table pipes, fenced code) in a light or dark palette matching the editor background
 - Fold headings and fenced code blocks in the editor gutter
 - **Preview** shows the same document, **including unsaved changes**, as a clean GitHub-style page:
   CommonMark plus GFM **tables** (borders, shaded bold header, zebra rows, wrapping, alignment), task lists,

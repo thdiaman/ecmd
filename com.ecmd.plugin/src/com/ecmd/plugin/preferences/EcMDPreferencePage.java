@@ -9,7 +9,7 @@ import org.eclipse.ui.IWorkbenchPreferencePage;
 
 import com.ecmd.plugin.Activator;
 
-/** Window &gt; Preferences &gt; EcMD. Changes apply to editors opened afterwards (the preview theme applies at once). */
+/** Window &gt; Preferences &gt; EcMD. The source colouring applies at once; preview and folding changes on the next show/open. */
 public class EcMDPreferencePage extends FieldEditorPreferencePage implements IWorkbenchPreferencePage {
 
 	public EcMDPreferencePage() {
@@ -32,6 +32,10 @@ public class EcMDPreferencePage extends FieldEditorPreferencePage implements IWo
 				"Preview font size (px):", getFieldEditorParent(), 2);
 		size.setValidRange(10, 32);
 		addField(size);
+		addField(new ComboFieldEditor(PreferenceConstants.SOURCE_COLORS, "Markdown source colouring:",
+				new String[][] { { "Minimal (plain text, bold headings)", PreferenceConstants.SOURCE_MINIMAL },
+						{ "Colourful (headings, code, links, quotes, tables in colour)", PreferenceConstants.SOURCE_COLORFUL } },
+				getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PreferenceConstants.CODE_FOLDING, "Fold headings and code blocks in the source",
 				getFieldEditorParent()));
 		addField(new BooleanFieldEditor(PreferenceConstants.WORD_WRAP, "Wrap long lines in the source",

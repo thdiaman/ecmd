@@ -9,6 +9,7 @@ import org.eclipse.jface.text.source.ISourceViewer;
 import org.eclipse.jface.text.source.IVerticalRuler;
 import org.eclipse.jface.text.source.projection.ProjectionSupport;
 import org.eclipse.jface.text.source.projection.ProjectionViewer;
+import org.eclipse.jface.util.IPropertyChangeListener;
 import org.eclipse.jface.util.PropertyChangeEvent;
 import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.graphics.RGB;
@@ -70,6 +71,29 @@ public class MarkdownSourceEditor extends TextEditor {
 		projectionSupport = new ProjectionSupport(viewer, getAnnotationAccess(), getSharedColors());
 		projectionSupport.install();
 		folding = new MarkdownFolding(viewer, Activator.getDefault().getPreferenceStore());
+		Activator.getDefault().getPreferenceStore().addPropertyChangeListener(colouringListener);
+	}
+
+	/** Re-colour at once when "Markdown source colouring" is changed in the preferences. */
+	private final IPropertyChangeListener colouringListener = event -> {
+		if (PreferenceConstants.SOURCE_COLORS.equals(event.getProperty())) {
+			Display.getDefault().asyncExec(this::recolour);
+		}
+	};
+
+	private void recolour() {
+		ISourceViewer viewer = getSourceViewer();
+		if (configuration != null && viewer != null && viewer.getTextWidget() != null
+				&& !viewer.getTextWidget().isDisposed()) {
+			configuration.refreshColors();
+			viewer.invalidateTextPresentation();
+		}
+	}
+
+	/** True for the colour scheme, false for plain text with bold headings (the default). */
+	boolean isColorfulSource() {
+		return PreferenceConstants.SOURCE_COLORFUL
+				.equals(Activator.getDefault().getPreferenceStore().getString(PreferenceConstants.SOURCE_COLORS));
 	}
 
 	@Override
@@ -114,6 +138,9 @@ public class MarkdownSourceEditor extends TextEditor {
 
 	@Override
 	public void dispose() {
+		if (Activator.getDefault() != null) {
+			Activator.getDefault().getPreferenceStore().removePropertyChangeListener(colouringListener);
+		}
 		if (folding != null) {
 			folding.dispose();
 			folding = null;

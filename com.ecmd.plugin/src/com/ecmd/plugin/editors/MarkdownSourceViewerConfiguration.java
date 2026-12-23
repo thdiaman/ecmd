@@ -23,14 +23,16 @@ final class MarkdownSourceViewerConfiguration extends TextSourceViewerConfigurat
 	MarkdownSourceViewerConfiguration(MarkdownSourceEditor editor, IPreferenceStore store) {
 		super(store);
 		this.editor = editor;
-		this.scanner = new MarkdownScanner(editor::isDarkBackground);
+		this.scanner = new MarkdownScanner(editor::isDarkBackground, editor::isColorfulSource);
 		this.fencedScanner = new FencedCodeScanner();
 	}
 
 	/** Fenced code blocks: one colour for the whole block. */
 	private final class FencedCodeScanner extends RuleBasedScanner {
 		void refresh() {
-			setDefaultReturnToken(new Token(new TextAttribute(MarkdownPalette.of(editor.isDarkBackground()).code)));
+			// minimal: fenced code keeps the editor's own text colour
+			setDefaultReturnToken(new Token(new TextAttribute(
+					editor.isColorfulSource() ? MarkdownPalette.of(editor.isDarkBackground()).code : null)));
 		}
 	}
 

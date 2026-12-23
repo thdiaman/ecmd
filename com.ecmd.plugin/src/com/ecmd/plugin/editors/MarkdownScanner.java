@@ -51,6 +51,7 @@ final class MarkdownScanner implements ITokenScanner {
 	private static final Pattern TAG_RE = Pattern.compile("</?[a-zA-Z][^<>]*>");
 
 	private final BooleanSupplier darkBackground;
+	private final BooleanSupplier colorful;
 	private final Map<Integer, IToken> tokens = new HashMap<>();
 	private MarkdownPalette palette;
 
@@ -65,8 +66,13 @@ final class MarkdownScanner implements ITokenScanner {
 	private int lineLength;
 	private int[] styles = new int[0];
 
-	MarkdownScanner(BooleanSupplier darkBackground) {
+	/**
+	 * @param darkBackground whether the editor background is dark (chooses the palette)
+	 * @param colorful       true for the colour scheme; false for plain text with bold headings only
+	 */
+	MarkdownScanner(BooleanSupplier darkBackground, BooleanSupplier colorful) {
 		this.darkBackground = darkBackground;
+		this.colorful = colorful;
 	}
 
 	/** Forget the colours (the editor colours or theme changed). */
@@ -248,6 +254,10 @@ final class MarkdownScanner implements ITokenScanner {
 	}
 
 	private TextAttribute attribute(int s) {
+		if (!colorful.getAsBoolean()) {
+			// the editor's own text colour everywhere, only the headings bold
+			return new TextAttribute(null, null, (s & HEADING) != 0 ? SWT.BOLD : SWT.NORMAL);
+		}
 		MarkdownPalette p = palette();
 		Color color = null;
 		if ((s & CODE) != 0) {
