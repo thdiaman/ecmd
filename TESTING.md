@@ -95,6 +95,9 @@ Use `samples/ecmd-demo` unless stated otherwise. Tick each box in a real workben
 - [ ] Preferences > EcMD > "Preview colours": Always light / Always dark override the theme; font size changes the text.
 
 ### Robustness
+- [ ] With the **GitHub Copilot** plug-in signed in: in the Markdown Source tab a grey suggestion appears while typing and
+      **Tab accepts it**. Repeat after this sequence: switch to Preview, click another editor, click the Markdown editor
+      again (Preview still showing), click the Markdown Source tab and type: Tab must still accept.
 - [ ] With Window > Preferences > General > Editors > File Associations set to another editor for `*.md`, Open With >
       EcMD Markdown Editor still works.
 - [ ] (Optional) On a machine without WebView2 / WebKitGTK the Preview tab shows an explanation and a button to open the
@@ -109,6 +112,11 @@ switching to and from the colour scheme, fenced-code partition, folding annotati
 content security policy; clicking a relative `.md` link opens it in Eclipse; light, dark and auto-follow-editor themes; Bold
 command through the command service; `Ctrl+Shift+V` binding resolves; Save clears the dirty state and writes the file;
 the title and Preview follow a changed input (the mechanism behind Save As); no temp files after closing; reopening works.
+
+The Tab behaviour with GitHub Copilot was checked with a stand-in: a Tab key binding in the same scope as Copilot's, and a
+listener that follows the active editor the way Copilot's `EditorLifecycleListener` does (read from its bytecode). Before the
+fix the stand-in kept pointing at the previously active editor after the Preview sequence above; after the fix it follows
+the Markdown source editor. The real Copilot plug-in was not run (it needs a signed-in account).
 
 **Not verified** (tick these in the checklist above): the Save As dialog itself; real keyboard shortcut presses (only the
 binding lookup and the command service were exercised); Ctrl+S while the browser has the focus; clicking an external link

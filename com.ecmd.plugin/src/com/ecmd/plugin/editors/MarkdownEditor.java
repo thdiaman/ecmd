@@ -26,6 +26,7 @@ import org.eclipse.ui.ide.IDE;
 import org.eclipse.ui.contexts.IContextService;
 import org.eclipse.ui.ide.IGotoMarker;
 import org.eclipse.ui.part.MultiPageEditorPart;
+import org.eclipse.ui.texteditor.ITextEditor;
 
 import com.ecmd.plugin.Activator;
 import com.ecmd.plugin.preview.PreviewPage;
@@ -52,6 +53,21 @@ public class MarkdownEditor extends MultiPageEditorPart implements IGotoMarker {
 	@Override
 	protected int getTabStyle() {
 		return SWT.BOTTOM;
+	}
+
+	/**
+	 * Answers {@link ITextEditor} with the source editor on <b>every</b> page. {@link MultiPageEditorPart} only does
+	 * that while the source page is selected. Tools that follow "the current text editor" ask the part for it
+	 * whenever it is activated (for example the GitHub Copilot plug-in, which then sends Tab to that editor). If the
+	 * editor was activated while the Preview was showing, they would not register it and keep pointing at the
+	 * previously active editor, so that Tab no longer accepts a suggestion after switching back to the source.
+	 */
+	@Override
+	public <T> T getAdapter(Class<T> adapter) {
+		if (adapter == ITextEditor.class && source != null) {
+			return adapter.cast(source);
+		}
+		return super.getAdapter(adapter);
 	}
 
 	@Override

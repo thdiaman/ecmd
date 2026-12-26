@@ -8,7 +8,6 @@
             id="com.ecmd.plugin.editors.MarkdownEditor"
             name="EcMD Markdown Editor"
             extensions="md,markdown"
-            icon="icons/markdown.png"
             class="com.ecmd.plugin.editors.MarkdownEditor"
             contributorClass="com.ecmd.plugin.editors.MarkdownEditorContributor"
             default="true">
