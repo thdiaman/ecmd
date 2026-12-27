@@ -95,6 +95,9 @@ Use `samples/ecmd-demo` unless stated otherwise. Tick each box in a real workben
 - [ ] Preferences > EcMD > "Preview colours": Always light / Always dark override the theme; font size changes the text.
 
 ### Robustness
+- [ ] With the **Claude Code** Eclipse plug-in connected: open `STATUS.md` (EcMD), select a few words in the Source tab and ask
+      Claude which file is open and what is selected; it must name the file, the lines and the text. Asking Claude to open
+      the file at a line must switch the editor to the Markdown Source tab and select that line.
 - [ ] With the **GitHub Copilot** plug-in signed in: in the Markdown Source tab a grey suggestion appears while typing and
       **Tab accepts it**. Repeat after this sequence: switch to Preview, click another editor, click the Markdown editor
       again (Preview still showing), click the Markdown Source tab and type: Tab must still accept.
@@ -117,6 +120,10 @@ The Tab behaviour with GitHub Copilot was checked with a stand-in: a Tab key bin
 listener that follows the active editor the way Copilot's `EditorLifecycleListener` does (read from its bytecode). Before the
 fix the stand-in kept pointing at the previously active editor after the Preview sequence above; after the fix it follows
 the Markdown source editor. The real Copilot plug-in was not run (it needs a signed-in account).
+
+The Claude Code plug-in's selection tracking, "current selection" and "open file at line" were checked the same way, with code that
+mirrors the checks read from its bytecode (`part instanceof ITextEditor`, then an `ITextSelection`). Before the change the
+editor was not recognised at all (confirmed live against the real plug-in as well); after it, the file, lines and text are seen.
 
 **Not verified** (tick these in the checklist above): the Save As dialog itself; real keyboard shortcut presses (only the
 binding lookup and the command service were exercised); Ctrl+S while the browser has the focus; clicking an external link

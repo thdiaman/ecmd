@@ -12,8 +12,11 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.URIUtil;
+import org.eclipse.jface.action.IAction;
 import org.eclipse.jface.action.IStatusLineManager;
 import org.eclipse.jface.dialogs.ErrorDialog;
+import org.eclipse.jface.text.IRegion;
+import org.eclipse.jface.viewers.ISelectionProvider;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.program.Program;
 import org.eclipse.swt.widgets.Composite;
@@ -26,6 +29,7 @@ import org.eclipse.ui.ide.IDE;
 import org.eclipse.ui.contexts.IContextService;
 import org.eclipse.ui.ide.IGotoMarker;
 import org.eclipse.ui.part.MultiPageEditorPart;
+import org.eclipse.ui.texteditor.IDocumentProvider;
 import org.eclipse.ui.texteditor.ITextEditor;
 
 import com.ecmd.plugin.Activator;
@@ -36,7 +40,7 @@ import com.ecmd.plugin.preview.PreviewPage;
  * its bottom edge. Editing, undo/redo, saving and Save As all happen in the source page; the preview page renders
  * the same (possibly unsaved) document.
  */
-public class MarkdownEditor extends MultiPageEditorPart implements IGotoMarker {
+public class MarkdownEditor extends MultiPageEditorPart implements IGotoMarker, ITextEditor {
 
 	public static final String ID = "com.ecmd.plugin.editors.MarkdownEditor";
 
@@ -169,6 +173,109 @@ public class MarkdownEditor extends MultiPageEditorPart implements IGotoMarker {
 
 	public MarkdownSourceEditor getSourceEditor() {
 		return source;
+	}
+
+	// ---------------------------------------------------------------- ITextEditor, delegating to the source page
+	//
+	// The editor is an ITextEditor itself, not only through getAdapter. Tools that follow the user's current file and
+	// selection (for example the Claude Code plug-in's selection tracker and its "current selection" and "open file at
+	// line" tools) check "part instanceof ITextEditor" on the workbench part, and a multi-page editor otherwise never
+	// passes that check, so they cannot see which file is open or what is selected.
+
+	@Override
+	public IDocumentProvider getDocumentProvider() {
+		return source == null ? null : source.getDocumentProvider();
+	}
+
+	@Override
+	public void close(boolean save) {
+		// like AbstractTextEditor: closing is done after the current event
+		getSite().getShell().getDisplay().asyncExec(() -> getSite().getPage().closeEditor(this, save));
+	}
+
+	@Override
+	public boolean isEditable() {
+		return source != null && source.isEditable();
+	}
+
+	@Override
+	public void doRevertToSaved() {
+		if (source != null) {
+			source.doRevertToSaved();
+		}
+	}
+
+	@Override
+	public void setAction(String actionID, IAction action) {
+		if (source != null) {
+			source.setAction(actionID, action);
+		}
+	}
+
+	@Override
+	public IAction getAction(String actionId) {
+		return source == null ? null : source.getAction(actionId);
+	}
+
+	@Override
+	public void setActionActivationCode(String actionId, char activationCharacter, int activationKeyCode,
+			int activationStateMask) {
+		if (source != null) {
+			source.setActionActivationCode(actionId, activationCharacter, activationKeyCode, activationStateMask);
+		}
+	}
+
+	@Override
+	public void removeActionActivationCode(String actionId) {
+		if (source != null) {
+			source.removeActionActivationCode(actionId);
+		}
+	}
+
+	@Override
+	public boolean showsHighlightRangeOnly() {
+		return source != null && source.showsHighlightRangeOnly();
+	}
+
+	@Override
+	public void showHighlightRangeOnly(boolean showHighlightRangeOnly) {
+		if (source != null) {
+			source.showHighlightRangeOnly(showHighlightRangeOnly);
+		}
+	}
+
+	@Override
+	public void setHighlightRange(int offset, int length, boolean moveCursor) {
+		if (source != null) {
+			source.setHighlightRange(offset, length, moveCursor);
+		}
+	}
+
+	@Override
+	public IRegion getHighlightRange() {
+		return source == null ? null : source.getHighlightRange();
+	}
+
+	@Override
+	public void resetHighlightRange() {
+		if (source != null) {
+			source.resetHighlightRange();
+		}
+	}
+
+	/** The selection of the multi-page editor, which is the source page's text selection while that page is shown. */
+	@Override
+	public ISelectionProvider getSelectionProvider() {
+		return getSite().getSelectionProvider();
+	}
+
+	/** Shows the source page and selects the range there. */
+	@Override
+	public void selectAndReveal(int offset, int length) {
+		if (source != null) {
+			setActivePage(SOURCE_PAGE);
+			source.selectAndReveal(offset, length);
+		}
 	}
 
 	/** Wraps the selection of the source page in markup, when the source page is the active one. */

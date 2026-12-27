@@ -8,7 +8,7 @@ install and release, and [TESTING.md](../TESTING.md) for build commands and the 
 
 | Class | Job |
 |---|---|
-| `editors.MarkdownEditor` | `MultiPageEditorPart`. Page 0 = source editor, page 1 = preview. Forces `SWT.BOTTOM` tabs (the stock class takes the position from a workbench preference). Answers `getAdapter(ITextEditor.class)` with the source editor on both tabs, so tools that follow the current text editor (e.g. GitHub Copilot) keep working after the Preview was shown. Save and Save As go to the source page, the tab title follows the input |
+| `editors.MarkdownEditor` | `MultiPageEditorPart`. Page 0 = source editor, page 1 = preview. Forces `SWT.BOTTOM` tabs (the stock class takes the position from a workbench preference). Is itself an `ITextEditor` that delegates to the source page (selection, document, `selectAndReveal`, ...), because tools such as the Claude Code plug-in check `part instanceof ITextEditor`. Also answers `getAdapter(ITextEditor.class)` with the source editor on both tabs, so tools that follow the current text editor (e.g. GitHub Copilot) keep working after the Preview was shown. Save and Save As go to the source page, the tab title follows the input |
 | `editors.MarkdownSourceEditor` | `TextEditor` with a `ProjectionViewer` (folding), soft wrap, Markdown colouring, and the formatting helpers |
 | `editors.MarkdownScanner`, `MarkdownPartitionScanner`, `MarkdownDocumentSetup` | Line-based Markdown colouring (preference *minimal*, the default: plain text, bold headings; or *colorful*); fenced code blocks are their own document partition (set up by the `documentSetup` extension) |
 | `editors.MarkdownFolding` | Heading and fenced-code folds, refreshed 300 ms after edits |
