@@ -2,7 +2,7 @@
 <feature
       id="com.ecmd.feature"
       label="EcMD - Markdown Editor and Preview"
-      version="1.0.0.qualifier"
+      version="1.0.1.qualifier"
       provider-name="EcMD">
 
    <description>
@@ -30,7 +30,7 @@
          id="com.ecmd.plugin"
          download-size="0"
          install-size="0"
-         version="1.0.0.qualifier"
+         version="1.0.1.qualifier"
          unpack="false"/>
 
 </feature>
